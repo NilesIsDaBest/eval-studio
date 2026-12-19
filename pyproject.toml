@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eval-studio"
+version = "0.1.0"
+description = "Unified LLM evaluation suite: datasets, prompt A/B, RAG bench, groundedness, and routing."
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0",
+    "rich>=13.0",
+    "httpx>=0.25",
+]
+
+[project.scripts]
+evalstudio = "eval_studio.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
